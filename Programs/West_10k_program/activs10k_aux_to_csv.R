@@ -1,3 +1,7 @@
+rm(list = ls())
+
+setwd("~/REU-PSU-Research-Project/Programs/West_10k_program")
+
 # activs10k_aux_to_csv.R
 #
 # This script is designed to parse a proprietary power grid data file (`.aux` format),
@@ -7,6 +11,8 @@
 # Author: Brandon Calvario
 
 library(igraph)
+
+start.time = Sys.time()
 
 aux_file_path <- "ACTIVSg10k.aux"
 
@@ -150,4 +156,7 @@ head(edge_attr(g2000))
 write.csv(aux_data$bus_df, "10k_buses.csv", row.names = FALSE)
 write.csv(aux_data$branch_df, "10k_branches.csv", row.names = FALSE)
 write_graph(g2000, "10k_bus_grid.gml", format = "gml")
+
+end.time = Sys.time()
+time.taken = end.time - start.time
 
